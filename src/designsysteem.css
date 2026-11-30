@@ -83,6 +83,10 @@ h1,h2,h3,h4,h5,h6{-webkit-hyphens:manual;hyphens:manual}
 /* MENU – werkvelden: icoon boven de titel, net als diensten (12-11-2026) */
 @media (min-width:1280px){.mega-nav #vn-menu-werkvelden a.mega-nav__panel-link{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.125rem;padding:1rem}.mega-nav #vn-menu-werkvelden a.mega-nav__panel-link::before{grid-area:auto;align-self:auto;width:1.5rem;height:1.5rem;margin:0 0 .75rem}}
 
+/* MENU – producten: icoon voor MecVel (merk, lineaire actuatoren). Actuator met motor erop, duwstang en oog (30-11-2026).
+   Overige categorie-iconen staan in de Webflow-embed "menu-iconen"; koppeling via href van de link. */
+.mega-nav a[href*="MecVel"]{--vi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='10' width='12' height='7' rx='2'/%3E%3Crect x='4' y='5' width='7' height='5' rx='1'/%3E%3Cpath d='M14 13.5h5'/%3E%3Ccircle cx='20.5' cy='13.5' r='1.5'/%3E%3C/svg%3E")}
+
 /* PRODUCTPAGINA – foto nooit groter dan het origineel, één knop voor de aanvraaglijst (12-11-2026) */
 .product-img_wrap.is-product{display:flex;align-items:center;justify-content:center;align-self:start;aspect-ratio:4/3;padding:2rem}
 .product-img_wrap.is-product .product-foto_embed{width:auto;height:auto;min-width:min(100%,260px);max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:contain}
