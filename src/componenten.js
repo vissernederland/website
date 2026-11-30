@@ -665,6 +665,40 @@
     if (clearInForm) clearInForm.addEventListener("click", () => setTimeout(schedule, 250));
     update();
 
+    // --- Na elke filterwijziging terug naar het begin van de resultaten (30-11-2026) ---
+    // Alleen als de bovenkant van de resultaten uit beeld is. In de zijlade (mobiel) pas bij sluiten.
+    const resTop = $(".vn-res") || list;
+    let pendingTop = false;
+    let searchTimer = 0;
+    function toTop() {
+      if (!resTop) return;
+      if (panel.classList.contains("is-open")) {
+        pendingTop = true;
+        return;
+      }
+      pendingTop = false;
+      const nav = document.querySelector("[data-menu-wrap]");
+      const navH = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+      const y = resTop.getBoundingClientRect().top - navH - 24;
+      if (y >= 0) return;
+      const target = window.scrollY + y;
+      if (window.lenis) window.lenis.scrollTo(target, { duration: 0.6 });
+      else window.scrollTo({ top: target, behavior: "smooth" });
+    }
+    form.addEventListener("change", (e) => {
+      if (e.target.matches('input[type="search"]')) return;
+      setTimeout(toTop, 300);
+    });
+    form.addEventListener("input", (e) => {
+      if (!e.target.matches('input[type="search"]')) return;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(toTop, 700);
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-vn-clear-proxy], [data-vn-clear], [fs-list-element='clear']"))
+        setTimeout(toTop, 300);
+    });
+
     // --- Zijlade op mobiel/tablet ---
     let backdrop = null;
     let raised = [];
@@ -712,7 +746,8 @@
       raised = [];
       document.documentElement.style.overflow = "";
       if (openBtn) openBtn.setAttribute("aria-expanded", "false");
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      if (pendingTop) setTimeout(toTop, 50);
     }
     if (openBtn) openBtn.addEventListener("click", open);
     panel.querySelectorAll("[data-vn-flt-close]").forEach((b) => b.addEventListener("click",
