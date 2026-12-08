@@ -157,8 +157,35 @@
     return r.aantal + " x " + r.naam + merk + " – " + location.origin + r.url;
   }
 
+  // Kop van de pagina bij een aanvraag zonder product (advies, offerte, onderdelen vanaf een merkpagina):
+  // "Je aanvraaglijst" past dan niet. Met producten op de lijst blijft de gewone kop staan.
+  const KOPPEN = {
+    advies: ["Productadvies", "Productadvies aanvragen", "Productadvies over ",
+      "Vertel ons wat je pomp moet doen. Een specialist neemt contact met je op om je toepassing door te nemen."],
+    offerte: ["Offerte", "Offerte aanvragen", "Offerte voor ",
+      "Beschrijf wat je nodig hebt. Een specialist neemt contact met je op met een passende offerte."],
+    onderdelen: ["Onderdelen", "Onderdelen aanvragen", "Onderdelen voor ",
+      "Geef het type- of productnummer van je pomp door. We zoeken het juiste onderdeel of de juiste mechanical seal voor je op."],
+  };
+  function bijwerkenKop(box, metContext) {
+    const wrap = box && box.closest(".vertical-wrap_m");
+    const h1 = wrap && wrap.querySelector("h1");
+    if (!h1) return;
+    const eyebrow = wrap.querySelector(".eyebrow-wrap p");
+    const intro = h1.nextElementSibling && h1.nextElementSibling.matches("p") ? h1.nextElementSibling : null;
+    if (!h1._orig) h1._orig = { h1: h1.textContent, eyebrow: eyebrow && eyebrow.textContent, intro: intro && intro.textContent, title: document.title };
+    const o = h1._orig;
+    const k = metContext ? KOPPEN[context.sleutel] : null;
+    const kop = k ? (context.merk ? k[2] + context.merk : k[1]) : o.h1;
+    h1.textContent = kop;
+    if (eyebrow) eyebrow.textContent = k ? k[0] : o.eyebrow;
+    if (intro) intro.textContent = k ? k[3] : o.intro;
+    document.title = k ? kop + " | Visser Nederland" : o.title;
+  }
+
   function bijwerkenLijstPagina(lijst) {
     const box = document.querySelector("[data-vn-lijst]");
+    bijwerkenKop(box, !!context && !lijst.length);
     const veld = document.querySelector("[data-vn-lijst-veld]");
     const aantal = document.querySelector("[data-vn-lijst-aantal]");
     if (veld) {
