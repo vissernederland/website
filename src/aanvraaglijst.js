@@ -198,17 +198,14 @@
 
     if (!box._leeg) box._leeg = box.querySelector(".vn-lijst__leeg");
     box.textContent = "";
+    // Oriënterende bezoeker (advies/offerte/onderdelen zonder product): geen lege lijst en geen
+    // extra melding tonen; de kop en intro van de pagina zeggen al waar de aanvraag over gaat.
+    const verberg = !lijst.length && !!context;
+    box.hidden = verberg;
+    // Het omringende embed-blok telt anders mee als (lege) rij in de kolom en geeft extra witruimte.
+    if (box.parentElement && box.parentElement.matches(".w-embed")) box.parentElement.hidden = verberg;
     if (!lijst.length) {
-      if (context) {
-        // Oriënterende bezoeker: geen lege lijst tonen, maar uitleggen wat er nu gebeurt.
-        const p = maak("p", "vn-lijst__context");
-        p.append(
-          "Je vraagt " + context.zin +
-          (context.merk ? " aan voor " + context.merk : " aan") +
-          ". Je hoeft geen product te kiezen: beschrijf in het formulier wat je zoekt."
-        );
-        box.append(p);
-      } else if (box._leeg) box.append(box._leeg);
+      if (!context && box._leeg) box.append(box._leeg);
       return;
     }
     const melding = document.querySelector("[data-vn-lijst-melding]");
