@@ -222,3 +222,13 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 .filter__list .vn-pcard__cta::after{width:1.875em;height:1.875em}
 }
 @media (prefers-reduced-motion:reduce){.vn-pcard,.vn-pcard__img,.vn-pcard__cta::after{transition:none}.vn-pcard:hover,.vn-pcard:hover .vn-pcard__img,.vn-pcard:hover .vn-pcard__cta::after{transform:none}}
+
+/* Stap-tijdlijn: standen van de stappen (stond alleen in een embed op Preventief onderhoud).
+   Nodig voor de stappenplannen op Pompen revisie, Elektromotoren revisie en Mechanical seal revisie. */
+[data-step-timeline-item][data-status="active"] [data-step-timeline-marker]{background:#5cc6ff;color:#c2eaff;border-color:#5cc6ff}
+[data-step-timeline-item][data-current] [data-step-timeline-marker]{box-shadow:0 0 0 .5em rgba(125,138,105,.16)}
+[data-step-timeline-item] .step-timeline__content{opacity:.25}
+[data-step-timeline-item][data-status="active"] .step-timeline__content{opacity:.5}
+[data-step-timeline-item][data-current] .step-timeline__content{opacity:1}
+.step-timeline__p a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+.step-timeline__p a:hover{color:#006aa3}
