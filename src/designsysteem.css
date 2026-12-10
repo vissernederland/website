@@ -232,3 +232,6 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 [data-step-timeline-item][data-current] .step-timeline__content{opacity:1}
 .step-timeline__p a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 .step-timeline__p a:hover{color:#006aa3}
+/* Tekstlinks in lopende tekst (o.a. blok 'Wij leveren direct nieuw' op Mechanical seal revisie): geen standaard browserblauw. */
+.p-grey a:not([class]){color:inherit;text-decoration:underline;text-underline-offset:.15em;transition:color var(--vn-dur-fast,.2s) var(--vn-ease,ease)}
+.p-grey a:not([class]):hover{color:#006aa3}
