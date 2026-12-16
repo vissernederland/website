@@ -201,7 +201,8 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 .vn-faq-item__vraag::-webkit-details-marker{display:none}
 .vn-faq-item__vraag::marker{content:""}
 .vn-faq-item[open] .vn-faq-item__icoon{transform:rotate(180deg)}
-.vn-faq-item__vraag:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+.vn-faq-item__vraag:focus{outline:none}
+.vn-faq-item__vraag:focus-visible{outline:2px solid var(--_theme---focus--ring,#008fdb);outline-offset:2px;border-radius:4px}
 
 /* PRODUCTKAART (vn-pcard) – 23-11-2026. Opmaak staat in Webflow (classes vn-pcard*, combo swiper-slide.is--product).
    Hier alleen wat Webflow niet kan: titel afkappen, lege specs verbergen, eenheid achter de waarde, pijl-icoon,

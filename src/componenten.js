@@ -897,6 +897,7 @@
       const item = vraag.parentElement;
       prep(item);
       e.preventDefault();
+      if (e.detail > 0) vraag.blur(); // muisklik: geen focusrand; toetsenbord houdt hem wel
       if (item.open && !item.dataset.vnFaqBezig) sluit(item);
       else open(item);
     });
