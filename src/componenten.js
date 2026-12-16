@@ -819,6 +819,90 @@
     });
   }
 
+  // ===== 11. FAQ-uitklappers (component Inhoud basis/FAQ-item) – details[data-vn-faq] =====
+  // Opbouw en opmaak staan in Webflow: details.vn-faq-item > summary.vn-faq-item__vraag
+  // (tekst + .vn-faq-item__icoon) + div.vn-faq-item__body > .vn-faq-item__antwoord.
+  // Zonder JS/GSAP werkt het als gewone <details> (name="vn-faq": één tegelijk open).
+  // Met GSAP: hoogte, antwoord en pijl animeren soepel; JS regelt dan zelf 'één tegelijk open'
+  // (de name gaat eraf, anders klapt de browser de vorige zonder animatie dicht).
+  function initFaq() {
+    if (!hasGsap()) return;
+    const gsap = window.gsap;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const D = reduce ? 0 : 1;
+
+    const prep = (item) => {
+      if (item.dataset.vnFaqKlaar) return;
+      item.dataset.vnFaqKlaar = "1";
+      item.dataset.vnFaqGroep = item.getAttribute("name") || "vn-faq";
+      item.removeAttribute("name");
+      const icoon = item.querySelector(".vn-faq-item__icoon");
+      if (icoon) gsap.set(icoon, { rotation: item.open ? 180 : 0, transition: "none" });
+    };
+    const scan = () => document.querySelectorAll("details[data-vn-faq]").forEach(prep);
+    scan();
+
+    function sluit(item) {
+      const body = item.querySelector(".vn-faq-item__body");
+      const icoon = item.querySelector(".vn-faq-item__icoon");
+      item.dataset.vnFaqBezig = "1";
+      gsap.killTweensOf([body, icoon]);
+      gsap.to(icoon, { rotation: 0, duration: 0.45 * D, ease: "power3.inOut" });
+      gsap.fromTo(
+        body,
+        { height: body.offsetHeight },
+        {
+          height: 0,
+          duration: 0.45 * D,
+          ease: "power3.inOut",
+          onComplete: () => {
+            item.open = false;
+            gsap.set(body, { clearProps: "height" });
+            delete item.dataset.vnFaqBezig;
+          },
+        }
+      );
+    }
+
+    function open(item) {
+      const body = item.querySelector(".vn-faq-item__body");
+      const icoon = item.querySelector(".vn-faq-item__icoon");
+      const antwoord = body && body.firstElementChild;
+      document
+        .querySelectorAll('details[data-vn-faq][open][data-vn-faq-groep="' + item.dataset.vnFaqGroep + '"]')
+        .forEach((ander) => ander !== item && sluit(ander));
+      const van = item.open ? body.offsetHeight : 0; // halverwege dichtklappen: vanaf huidige hoogte
+      gsap.killTweensOf([body, icoon, antwoord]);
+      delete item.dataset.vnFaqBezig;
+      item.open = true;
+      gsap.to(icoon, { rotation: 180, duration: 0.6 * D, ease: "back.out(1.7)" });
+      gsap.fromTo(
+        body,
+        { height: van },
+        { height: "auto", duration: 0.6 * D, ease: "expo.out", onComplete: () => gsap.set(body, { clearProps: "height" }) }
+      );
+      if (antwoord)
+        gsap.fromTo(
+          antwoord,
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.5 * D, delay: 0.08 * D, ease: "power3.out", clearProps: "transform" }
+        );
+    }
+
+    if (window.__vnFaqKlik) return;
+    window.__vnFaqKlik = true;
+    document.addEventListener("click", (e) => {
+      const vraag = e.target.closest && e.target.closest("details[data-vn-faq] > summary");
+      if (!vraag || !window.gsap) return;
+      const item = vraag.parentElement;
+      prep(item);
+      e.preventDefault();
+      if (item.open && !item.dataset.vnFaqBezig) sluit(item);
+      else open(item);
+    });
+  }
+
+  run("faq", initFaq);
   run("tabs", initTabs);
   run("keuzehulp", initKeuzehulp);
   run("tijdlijn", initStepTimeline);
