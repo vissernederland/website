@@ -22,13 +22,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .vn-on-dark.plan-route:hover,.vn-on-dark.button-3.is-secondary:hover,.vn-on-dark.locatie_button:hover,.vn-on-dark.next--button:hover,.vn-on-dark.contact-button_socials:hover,.vn-on-dark.contact-button_whatsapp:hover,.vn-on-dark.vn-button__secondary:hover,.button__secondary.vn-on-dark:hover,.button__icon.vn-on-dark:hover{background:rgba(0,143,219,.18)}
 .vn-on-dark.locatie_button .icon-embed-xxsmall,.vn-on-dark.contact-button_socials .icon-embed-xxsmall,.vn-on-dark.contact-button_whatsapp .icon-embed-xxsmall{color:var(--vn-ico-dark)}
 
-/* TEKSTLINK – component Tekstlink (was Button-tert) */
-.button-tert.button-tert{display:inline-flex;align-items:center;min-height:44px;gap:0;color:var(--vn-blue);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(0,143,219,.5);transition:color var(--vn-dur-fast) var(--vn-ease),text-decoration-color var(--vn-dur-fast) var(--vn-ease)}
-.button-tert.button-tert:hover{text-decoration-color:var(--vn-brand)}
+/* TEKSTLINK – component Tekstlink (was Button-tert). Opmaak staat in Webflow (class Button-tert: geen onderstreping, kleur via Theme button/text, 16-12-2026). Hier alleen rest-code. */
 .button-tert .button-circle{display:none}
 .button-tert > div{color:inherit}
-.button-tert.vn-on-dark{color:#fff;text-decoration-color:rgba(255,255,255,.35)}
-.button-tert.vn-on-dark:hover{text-decoration-color:#fff}
+.button-tert.vn-on-dark{color:#fff}
+.button-tert.vn-on-dark:hover{color:#c2eaff}
 .text-link,.vn-link__text,.vn-pdp__speclink{color:var(--vn-blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(0,143,219,.5)}
 .text-link:hover,.vn-link__text:hover,.vn-pdp__speclink:hover{text-decoration-color:var(--vn-brand)}
 .vn-link__arrow{display:none}
