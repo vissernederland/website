@@ -32,8 +32,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .vn-link__arrow{display:none}
 
 /* ICOONKNOP – rond (component Icoonknop, cascading slider, slider-pijlen, footer-socials) */
-.cascading-slider__button.cascading-slider__button{width:48px;height:48px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--vn-brand);color:var(--vn-brand);transition:background-color var(--vn-dur-fast) var(--vn-ease)}
-.cascading-slider__button.cascading-slider__button:hover{background:var(--vn-brand-tint)}
 .swiper-next--img,.swiper-prev--img{display:none!important}
 .swiper-next,.swiper-next--next,.swiper-prev--prev,.swiper-prev--prev-2{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;background-color:var(--vn-brand);color:#fff;transition:background-color var(--vn-dur-fast) var(--vn-ease)}
 .swiper-next:hover,.swiper-next--next:hover,.swiper-prev--prev:hover,.swiper-prev--prev-2:hover{background-color:var(--vn-brand-hover)}
@@ -195,6 +193,11 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 .vn-faq-kaart[open] .vn-faq-kaart__antwoord{display:block}
 .vn-faq-kaart__vraag::-webkit-details-marker{display:none}
 .vn-faq-kaart[open] .vn-faq-kaart__pijl{transform:rotate(180deg)}
+
+/* BRANCHE-SLIDER (homepage, cascading slider) – 16-12-2026. Opmaak in Webflow (vn-branche__inhoud, vn-pill, cascading-slider__button = icoonknop).
+   Webflow kan niet op [data-status] stijlen: tekst, omschrijving en pills komen pas in beeld op de actieve slide. */
+[data-cascading-slide] .vn-branche__inhoud{opacity:0;transform:translateY(.75rem);transition:opacity .35s var(--vn-ease),transform .35s var(--vn-ease)}
+[data-cascading-slide][data-status="active"] .vn-branche__inhoud{opacity:1;transform:none;transition-delay:.35s}
 
 /* FAQ-ITEM (component Inhoud basis/FAQ-item, 16-12-2026) – opmaak in Webflow; Webflow kan geen [open]/::marker stijlen.
    Animatie (GSAP) in componenten.js > initFaq. Zonder JS draait de pijl via deze regel. */
