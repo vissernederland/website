@@ -84,6 +84,8 @@ h1,h2,h3,h4,h5,h6{-webkit-hyphens:manual;hyphens:manual}
 
 /* PRODUCTPAGINA – foto nooit groter dan het origineel, één knop voor de aanvraaglijst (12-11-2026) */
 .product-img_wrap.is-product{display:flex;align-items:center;justify-content:center;align-self:start;aspect-ratio:4/3;padding:2rem}
+/* Geen productfoto (16-12-2026): placeholder-afbeelding staat in Webflow (class product-foto_placeholder, standaard display:none). Webflow kan via de API geen conditional visibility "Productfoto is not set" zetten, daarom hier. */
+.product-img_wrap.is-product:has(.product-foto_embed.w-dyn-bind-empty) .product-foto_placeholder{display:block}
 .product-img_wrap.is-product .product-foto_embed{width:auto;height:auto;min-width:min(100%,260px);max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:contain}
 .vn-lijst-add .vn-lijst-add__btn{display:none!important}
 .vn-lijst-add{margin-top:0!important}
