@@ -304,5 +304,4 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 .vn-artikel figure img { border-radius: var(--_components---card--radius); }
 .vn-artikel figcaption { margin-top: var(--_responsive---space--2xs); font-size: .875rem; color: var(--_theme---text--muted); }
 
-.vn-artikel > p:empty,
-.vn-artikel > p:has(> br:only-child) { display: none; }
+.vn-artikel > p:empty { display: none; }
