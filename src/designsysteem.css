@@ -246,3 +246,9 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 /* Tekstlinks in lopende tekst (o.a. blok 'Wij leveren direct nieuw' op Mechanical seal revisie): geen standaard browserblauw. */
 .p-grey a:not([class]){color:inherit;text-decoration:underline;text-underline-offset:.15em;transition:color var(--vn-dur-fast,.2s) var(--vn-ease,ease)}
 .p-grey a:not([class]):hover{color:#006aa3}
+/* Werkvelden, tab-sectie "Specialistische techniek" (content14, 17-12-2026): de actieve tab krijgt in Webflow een Current-stijl
+   (align-self:flex-end, zwart) die via de API niet aan te passen is. Daardoor sprong een tab van één regel omlaag zodra hij actief werd.
+   Hier gelijkgetrokken: alle tabs even hoog, actief navy. Muisklik geen vierkante focusrand, toetsenbord de oranje ring van de site. */
+.content14_tab-link.w--current{align-self:stretch;color:#00283d;background-color:transparent}
+.content14_tab-link:focus{outline:none}
+.content14_tab-link:focus-visible{outline:2px solid #f29400;outline-offset:4px;border-radius:4px}
