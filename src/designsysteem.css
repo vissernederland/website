@@ -252,3 +252,57 @@ html.vn-fs-nep,html.vn-fs-nep body{overflow:hidden!important}
 .content14_tab-link.w--current{align-self:stretch;color:#00283d;background-color:transparent}
 .content14_tab-link:focus{outline:none}
 .content14_tab-link:focus-visible{outline:2px solid #f29400;outline-offset:4px;border-radius:4px}
+/* NIEUWSARTIKEL (rich text .vn-artikel, Nieuws Template, 17-12-2026) – opmaak van koppen, alinea's, links en foto's binnen de rich text.
+   Webflow kan geneste rich-text-stijlen niet via de API zetten; de rest van de template (kaart, raster, ruimtes) staat in Webflow. Alles op designsysteem-variabelen. */
+.vn-artikel > * { margin-top: 0; margin-bottom: 0; }
+
+.vn-artikel > p:first-child:has(> strong > em),
+.vn-artikel > p:first-child:has(> em > strong) {
+  font-family: var(--_typography---family--heading);
+  font-size: var(--_responsive---font-size--lead);
+  line-height: 1.45;
+  color: var(--_theme---text--heading);
+}
+.vn-artikel > p:first-child strong,
+.vn-artikel > p:first-child em { font-weight: var(--_typography---weight--medium); font-style: normal; }
+
+.vn-artikel h2,
+.vn-artikel h3,
+.vn-artikel h4 {
+  font-family: var(--_typography---family--heading);
+  font-weight: var(--_typography---weight--medium);
+  line-height: var(--_typography---line-height--heading-small);
+  letter-spacing: var(--_typography---letter-spacing--heading);
+  color: var(--_theme---text--heading);
+  font-size: var(--_responsive---font-size--h4);
+  margin-top: var(--_responsive---space--l);
+}
+.vn-artikel h2 { font-size: var(--_responsive---font-size--h3); }
+.vn-artikel > :first-child { margin-top: 0; }
+.vn-artikel h4 br:first-child { display: none; }
+
+.vn-artikel a {
+  color: var(--_theme---text--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 200ms cubic-bezier(.23, 1, .32, 1);
+}
+.vn-artikel a:hover { color: var(--_theme---text--link-hover); }
+
+.vn-artikel ul, .vn-artikel ol { padding-left: 1.25em; display: grid; gap: var(--_responsive---space--2xs); }
+
+.vn-artikel blockquote {
+  border-left: 3px solid var(--_theme---icon--accent);
+  padding: 0 0 0 var(--_responsive---space--m);
+  font-family: var(--_typography---family--heading);
+  font-size: var(--_responsive---font-size--lead);
+  color: var(--_theme---text--heading);
+}
+
+.vn-artikel figure { margin-top: var(--_responsive---space--m); margin-bottom: var(--_responsive---space--m); }
+.vn-artikel figure img { border-radius: var(--_components---card--radius); }
+.vn-artikel figcaption { margin-top: var(--_responsive---space--2xs); font-size: .875rem; color: var(--_theme---text--muted); }
+
+.vn-artikel > p:empty,
+.vn-artikel > p:has(> br:only-child) { display: none; }
