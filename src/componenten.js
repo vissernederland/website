@@ -924,13 +924,22 @@
 (() => {
   const EN = ["january","february","march","april","may","june","july","august","september","october","november","december"];
   const NL = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+  // 17-12-2026: ook "oktober 16, 2026" (maand al Nederlands) en, alleen in .vn-nieuws-date,
+  // de korte notatie "4/11/2026" (dag/maand/jaar) worden "16 oktober 2026" / "4 november 2026".
   const zet = () =>
     document.querySelectorAll('.news-item_date, [class*="_date"], [class*="-date"]').forEach((el) => {
       if (el.children.length) return;
-      const m = el.textContent.trim().match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
-      if (!m) return;
-      const i = EN.indexOf(m[1].toLowerCase());
-      if (i > -1) el.textContent = m[2] + " " + NL[i] + " " + m[3];
+      const t = el.textContent.trim();
+      const m = t.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+      if (m) {
+        const naam = m[1].toLowerCase();
+        const i = EN.indexOf(naam) > -1 ? EN.indexOf(naam) : NL.indexOf(naam);
+        if (i > -1) el.textContent = m[2] + " " + NL[i] + " " + m[3];
+        return;
+      }
+      if (!el.classList.contains("vn-nieuws-date")) return;
+      const k = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (k && +k[2] >= 1 && +k[2] <= 12) el.textContent = +k[1] + " " + NL[+k[2] - 1] + " " + k[3];
     });
   zet();
   // ook na filteren/laden van extra items
